@@ -1,8 +1,6 @@
 # Mini-projet — Analyste de données augmenté
 
-**Agentic DataViz** et **Agentic AI** · Master 2 I2A · Université Paris 8<br>
-**Enseignant :** Pr Mehdi Ammi — Laboratoire LIASD (EA 4383)<br>
-**Version :** novembre 2026 · **Travail individuel**
+**Agentic DataViz** et **Agentic AI** 
 
 *Note sur l'usage de l'IA : le contenu pédagogique (objectifs, progression, exercices, solutions) a été conçu par l'auteur. Claude Code (Anthropic) a été utilisé pour la mise en forme des documents.*
 
@@ -69,18 +67,4 @@ mini-projet-analyste-augmente/
 └── .gitignore
 ```
 
-## Calendrier
 
-| Étape | Date |
-| --- | --- |
-| Validation de la fiche de choix des données | *à préciser* |
-| Séance de travail encadrée | *à préciser* |
-| Dépôt sur Moodle (lien du dépôt Git, rapport PDF, traces) | *à préciser* |
-| Démonstration individuelle (15 min) | *à préciser* |
-
-## Règles essentielles
-
-- Travail **individuel**.
-- Modèle local (Ollama) ou API avec votre compte personnel : **activez un plafond de dépense**.
-- Le fichier `.env` contient vos clés : **ne le commitez jamais**.
-- Toute boucle est **bornée** (essais, `recursion_limit`, `max_tokens`) ; le code généré n'est **jamais** exécuté sans isolation.
