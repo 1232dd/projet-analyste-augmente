@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1320" viewBox="0 0 1600 1320" style="max-width: 100%; height: auto" role="img" aria-labelledby="titre description">
+  <title id="titre">Architecture de l'Analyste de données augmenté</title>
+  <desc id="description">L'interface Streamlit appelle un graphe LangGraph qui route les demandes vers la documentation, l'analyse ou la visualisation. Les branches utilisent MCP, le dataset, ChromaDB et un modèle de langage. La visualisation passe par une validation humaine avant l'export HTML.</desc>
+  <defs>
+    <marker id="fleche" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#52627a"/>
+    </marker>
+    <marker id="fleche-retour" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto">
+      <path d="M10,0 L0,4 L10,8 Z" fill="#a45b08"/>
+    </marker>
+    <style>
+      .fond { fill: #f5f7fb; }
+      .boite { stroke-width: 2; rx: 14; }
+      .titre { font: 700 30px "Segoe UI", Arial, sans-serif; fill: #18243a; }
+      .sous-titre { font: 16px "Segoe UI", Arial, sans-serif; fill: #52627a; }
+      .entete { font: 700 18px "Segoe UI", Arial, sans-serif; fill: #18243a; }
+      .texte { font: 15px "Segoe UI", Arial, sans-serif; fill: #26364f; }
+      .petit { font: 13px "Segoe UI", Arial, sans-serif; fill: #52627a; }
+      .lien { fill: none; stroke: #52627a; stroke-width: 2.5; marker-end: url(#fleche); }
+      .lien-pointille { fill: none; stroke: #78869b; stroke-width: 2; stroke-dasharray: 7 6; marker-end: url(#fleche); }
+      .retour { fill: none; stroke: #a45b08; stroke-width: 2.5; marker-end: url(#fleche-retour); }
+      .ui { fill: #e8f1ff; stroke: #4a78b8; }
+      .orchestration { fill: #eeeaff; stroke: #7866b3; }
+      .documentation { fill: #e8f6f1; stroke: #39836b; }
+      .analyse { fill: #fff3df; stroke: #c18429; }
+      .visualisation { fill: #e9f4fb; stroke: #4386a8; }
+      .donnees { fill: #f1f3f6; stroke: #78869b; }
+      .modele { fill: #fff0ef; stroke: #bb6259; }
+      .validation { fill: #fff4d8; stroke: #bf8b1d; }
+      .sortie { fill: #e8f6e8; stroke: #4d8b54; }
+    </style>
+  </defs>
+
+  <rect class="fond" width="1600" height="1320"/>
+  <text class="titre" x="48" y="52">Analyste de données augmenté — architecture</text>
+  <text class="sous-titre" x="48" y="82">Flux des demandes, des données, des outils MCP et de la validation humaine</text>
+
+  <rect class="boite ui" x="625" y="112" width="350" height="64"/>
+  <text class="entete" x="800" y="139" text-anchor="middle">Utilisateur</text>
+  <text class="petit" x="800" y="160" text-anchor="middle">question ou demande de graphique</text>
+
+  <rect class="boite ui" x="545" y="210" width="510" height="100"/>
+  <text class="entete" x="800" y="242" text-anchor="middle">Interface Streamlit · src/app.py</text>
+  <text class="texte" x="800" y="267" text-anchor="middle">chat · aperçu Plotly · validation · téléchargement HTML</text>
+  <text class="petit" x="800" y="290" text-anchor="middle">historique et thread_id conservés par session</text>
+
+  <rect class="boite orchestration" x="495" y="350" width="610" height="100"/>
+  <text class="entete" x="800" y="383" text-anchor="middle">Graphe LangGraph · src/graph.py</text>
+  <text class="texte" x="800" y="410" text-anchor="middle">StateGraph + InMemorySaver · résumé de l'historique</text>
+  <text class="petit" x="800" y="432" text-anchor="middle">les interruptions reprennent avec le même thread_id</text>
+
+  <rect class="boite orchestration" x="680" y="490" width="240" height="72"/>
+  <text class="entete" x="800" y="520" text-anchor="middle">Routeur Pydantic</text>
+  <text class="petit" x="800" y="542" text-anchor="middle">choisit une branche</text>
+
+  <path class="lien" d="M800 176 V206"/>
+  <path class="lien" d="M800 310 V346"/>
+  <path class="lien" d="M800 450 V486"/>
+
+  <path class="lien" d="M800 562 V584 H270 V610"/>
+  <path class="lien" d="M800 562 V610"/>
+  <path class="lien" d="M800 562 V584 H1330 V610"/>
+
+  <rect class="boite documentation" x="40" y="610" width="460" height="112"/>
+  <text class="entete" x="270" y="644" text-anchor="middle">Documentation · agent RAG</text>
+  <text class="texte" x="270" y="670" text-anchor="middle">cherche dans les documents et cite les pages</text>
+  <text class="petit" x="270" y="696" text-anchor="middle">outil MCP : chercher_documentation</text>
+
+  <rect class="boite analyse" x="570" y="610" width="460" height="112"/>
+  <text class="entete" x="800" y="644" text-anchor="middle">Analyse · agent ReAct</text>
+  <text class="texte" x="800" y="670" text-anchor="middle">répond aux questions chiffrées sur le dataset</text>
+  <text class="petit" x="800" y="696" text-anchor="middle">outils MCP : resumer_dataset, statistiques</text>
+
+  <rect class="boite visualisation" x="1100" y="610" width="460" height="112"/>
+  <text class="entete" x="1330" y="644" text-anchor="middle">Visualisation · pipeline DataViz</text>
+  <text class="texte" x="1330" y="670" text-anchor="middle">résumé → recommandation → code Plotly</text>
+  <text class="petit" x="1330" y="696" text-anchor="middle">src/viz_pipeline.py · accès direct au DataFrame</text>
+
+  <rect class="boite documentation" x="40" y="775" width="460" height="92"/>
+  <text class="entete" x="270" y="810" text-anchor="middle">Client MCP → serveur MCP</text>
+  <text class="texte" x="270" y="838" text-anchor="middle">stdio · src/mcp_server.py</text>
+  <path class="lien" d="M270 722 V771"/>
+
+  <rect class="boite donnees" x="40" y="920" width="220" height="84"/>
+  <text class="entete" x="150" y="953" text-anchor="middle">Recherche RAG</text>
+  <text class="petit" x="150" y="978" text-anchor="middle">src/rag.py</text>
+  <rect class="boite donnees" x="300" y="920" width="200" height="84"/>
+  <text class="entete" x="400" y="953" text-anchor="middle">ChromaDB</text>
+  <text class="petit" x="400" y="978" text-anchor="middle">index vectoriel</text>
+  <path class="lien" d="M270 867 V916"/>
+  <path class="lien" d="M260 962 H296"/>
+
+  <rect class="boite donnees" x="40" y="1050" width="210" height="82"/>
+  <text class="entete" x="145" y="1081" text-anchor="middle">PDF et TXT</text>
+  <text class="petit" x="145" y="1107" text-anchor="middle">data/corpus</text>
+  <rect class="boite donnees" x="290" y="1050" width="210" height="82"/>
+  <text class="entete" x="395" y="1081" text-anchor="middle">Indexation</text>
+  <text class="petit" x="395" y="1107" text-anchor="middle">extraction + découpage</text>
+  <path class="lien" d="M250 1091 H286"/>
+  <path class="lien" d="M400 1046 V1008"/>
+  <rect class="boite modele" x="40" y="1170" width="210" height="70"/>
+  <text class="entete" x="145" y="1200" text-anchor="middle">Ollama embeddings</text>
+  <text class="petit" x="145" y="1223" text-anchor="middle">modèle vectoriel</text>
+  <path class="lien" d="M250 1205 H270 V1091 H286"/>
+
+  <rect class="boite donnees" x="580" y="775" width="440" height="92"/>
+  <text class="entete" x="800" y="810" text-anchor="middle">Chargeur partagé · src/dataset.py</text>
+  <text class="texte" x="800" y="839" text-anchor="middle">normalise et charge le CSV en DataFrame</text>
+  <path class="lien" d="M800 722 V771"/>
+
+  <rect class="boite donnees" x="650" y="920" width="300" height="82"/>
+  <text class="entete" x="800" y="953" text-anchor="middle">Dataset télécom</text>
+  <text class="petit" x="800" y="978" text-anchor="middle">chemin défini par DATASET_PATH</text>
+  <path class="lien" d="M800 916 V872"/>
+  <path class="lien" d="M580 821 H520 V867 H270"/>
+  <path class="lien" d="M1020 821 H1080 V666 H1096"/>
+
+  <rect class="boite modele" x="1190" y="175" width="370" height="118"/>
+  <text class="entete" x="1375" y="211" text-anchor="middle">LLM de conversation</text>
+  <text class="texte" x="1375" y="238" text-anchor="middle">Ollama ou API compatible</text>
+  <text class="petit" x="1375" y="264" text-anchor="middle">routeur · agents · recommandations DataViz</text>
+  <path class="lien-pointille" d="M1190 235 H1150 V400 H1109"/>
+
+  <rect class="boite visualisation" x="1100" y="775" width="460" height="100"/>
+  <text class="entete" x="1330" y="810" text-anchor="middle">Code Plotly généré</text>
+  <text class="texte" x="1330" y="838" text-anchor="middle">résumé du dataset + recommandation Pydantic</text>
+  <path class="lien" d="M1330 722 V771"/>
+
+  <rect class="boite visualisation" x="1100" y="910" width="460" height="100"/>
+  <text class="entete" x="1330" y="945" text-anchor="middle">Validation AST + exécution</text>
+  <text class="texte" x="1330" y="973" text-anchor="middle">Plotly autorisé · réparations bornées et journalisées</text>
+  <path class="lien" d="M1330 875 V906"/>
+  <path class="retour" d="M1100 960 H1070 V825 H1096"/>
+  <text class="petit" x="1074" y="895" text-anchor="end">erreur</text>
+
+  <rect class="boite validation" x="1100" y="1045" width="460" height="92"/>
+  <text class="entete" x="1330" y="1080" text-anchor="middle">Validation humaine · interrupt</text>
+  <text class="texte" x="1330" y="1108" text-anchor="middle">aperçu + code + journal</text>
+  <path class="lien" d="M1330 1010 V1041"/>
+  <path class="lien" marker-end="none" d="M1560 1090 H1580"/>
+  <text class="petit" x="1572" y="1038" text-anchor="end">retour à l'interface</text>
+  <path class="retour" d="M1055 260 H1120 V600 H1330 V610"/>
+  <text class="petit" x="1340" y="591">remarque : nouvelle génération</text>
+
+  <rect class="boite sortie" x="1100" y="1180" width="460" height="82"/>
+  <text class="entete" x="1330" y="1213" text-anchor="middle">Après validation : export HTML</text>
+  <text class="petit" x="1330" y="1239" text-anchor="middle">outputs/dashboard-*.html · téléchargement</text>
+  <path class="lien" d="M1330 1137 V1176"/>
+  <path class="lien" d="M1560 1220 H1580 V420 H1140 V260 H1059"/>
+  <text class="petit" x="1572" y="1154" text-anchor="end">téléchargement</text>
+</svg>
